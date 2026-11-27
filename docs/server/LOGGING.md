@@ -1,3 +1,5 @@
+[English](LOGGING.md) | [Español](LOGGING.es.md)
+
 # TunasGrid log management
 
 ## Locations and retention
@@ -7,8 +9,8 @@ Older files are `events.1.jsonl`, `events.2.jsonl`, etc. Data defaults are:
 
 - Central: `~/.tunasgrid/server/logs/`
 - Worker: `~/.tunasgrid/model-server/logs/` (or that worker's `--data-dir`)
-- Manager: `~/.tunasgrid/server-manager/logs/`
-- Chat client: `~/.tunasgrid/chat-client/logs/`
+- Manager (deprecated Java): `~/.tunasgrid/server-manager/logs/`
+- Chat client (deprecated Java): `~/.tunasgrid/chat-client/logs/`
 
 Logging starts automatically. Restart the updated applications to enable it.
 Existing console output is not imported. A log-directory lock prevents multiple

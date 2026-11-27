@@ -1,3 +1,5 @@
+[English](WORKER-SECURITY.md) | [Español](WORKER-SECURITY.es.md)
+
 > **First-run TLS setup:** See [TLS-SETUP.md](TLS-SETUP.md). The wizard creates server identities and manages approved trust automatically; manual keystore/JVM settings below are optional alternatives.
 
 # Worker authentication: two tokens per worker

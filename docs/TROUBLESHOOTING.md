@@ -1,3 +1,5 @@
+[English](TROUBLESHOOTING.md) | [Español](TROUBLESHOOTING.es.md)
+
 # Troubleshooting
 
 | Symptom | Check |

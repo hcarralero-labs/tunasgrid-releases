@@ -1,10 +1,14 @@
+[English](QUICKSTART.md) | [Español](QUICKSTART.es.md)
+
 # Quick start
+
+For a complete installation with copyable commands, TLS setup and acceptance checks, follow [Deploy and test TunasGrid](DEPLOYMENT.md).
 
 ## Choose packages
 
-Download the central server, Server Manager, Chat Client, and a model worker for each inference machine. Select the correct operating system and worker backend: CPU, Linux legacy CPU for older processors, or CUDA for a compatible NVIDIA GPU/driver. Archives include Java; model weights download separately from Hugging Face and have their own access and license requirements.
+Download the central server, Flutter Server Manager, Flutter Chat Client, and a model worker for each inference machine. Select the correct operating system and worker backend: CPU, Linux legacy CPU for older processors, or CUDA for a compatible NVIDIA GPU/driver. Server and worker archives include Java; model weights download separately from Hugging Face and have their own access and license requirements.
 
-Verify the accompanying SHA-256 checksum and extract each complete archive. Keep its runtime and supporting libraries together. On Linux run the executable named after the application; on Windows run its `.exe`. Pass `--config /absolute/path/app.properties` to load a configuration file. Each application includes a config example.
+Verify the accompanying SHA-256 checksum and extract each complete archive. Keep its runtime and supporting libraries together. Follow the deployment guide for the desktop executable names. Pass `--config /absolute/path/app.properties` to configure the central server and workers. The Flutter desktop apps accept `--server-url` or let you enter the central HTTPS address in the window.
 
 ## Configure TLS before starting the grid
 
@@ -14,7 +18,7 @@ For versions with the TLS wizard:
 2. Run each worker with `--tls-setup true` and its own data directory. Import the central certificate and confirm its fingerprint using information from the central administrator.
 3. Run central's setup again to import each worker's public certificate and confirm its fingerprint.
 4. Configure each worker's ID, central HTTPS URL, and two distinct token files. Use Server Manager to register the same ID, HTTPS URL, and tokens after starting the services.
-5. Import central's public certificate during Manager and Chat Client setup.
+5. Import central's public certificate through **TLS certificates** in Manager or **Import TLS certificate** in Chat Client.
 
 Read the [complete TLS guide](server/TLS-SETUP.md) before setup. Keep private keys and password files on their owning machines. Only public certificates are exchanged.
 

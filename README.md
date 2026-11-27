@@ -1,3 +1,5 @@
+[English](README.md) | [Español](README.es.md)
+
 # TunasGrid releases
 
 Run AI models on your own machines, coordinated by a central server.
@@ -6,17 +8,25 @@ Run AI models on your own machines, coordinated by a central server.
 
 [**Download Linux and Windows packages**](https://github.com/hcarralero-labs/tunasgrid-releases/releases)
 
-Archives include Java 21. Extract the complete archive and verify its accompanying SHA-256 checksum. Worker variants support CPU, legacy Linux CPU, or CUDA; GPU use requires a compatible NVIDIA driver. Model weights download separately from Hugging Face and are subject to their own licenses and access requirements.
+Use Install Assistant to detect hardware and download/install the components you need. Central Server and model workers include Java; Server Manager, Client and Install Assistant use Flutter with their desktop runtimes. Extract complete archives and verify their SHA-256 checksums. Workers support CPU, Linux legacy CPU, CUDA, Intel SYCL and Vulkan; GPU variants require compatible vendor drivers. Model weights download separately from Hugging Face and have their own license and access conditions.
+
+The Java Swing Server Manager and Java Chat Client are **deprecated**. Current desktop packages use their Flutter replacements.
 
 ## Documentation
 
-- [**Documentation index**](docs/README.md)
-- [Quick start and startup order](docs/QUICKSTART.md)
-- [First-run TLS wizard and certificate trust](docs/server/TLS-SETUP.md)
+All guides are available in **English and Spanish**. Use the language links at the top of each page.
+
+- [**Documentation index**](docs/README.md) · [**Índice en español**](docs/README.es.md)
+- [Download and install with the assistant](docs/DOWNLOADS.md)
+- [Deploy and test a complete environment](docs/DEPLOYMENT.md)
+- [Quick start](docs/QUICKSTART.md)
+- [TLS certificates and trust](docs/server/TLS-SETUP.md)
 - [Worker registration and two-token authentication](docs/server/WORKER-SECURITY.md)
-- [Configuration reference](docs/README.md#configuration-by-application)
+- [Flutter Server Manager](docs/manager/FLUTTER.md)
+- [Flutter Client](docs/client/FLUTTER.md)
+- [API keys](docs/server/API-KEYS.md) and [compatible API routes](docs/server/OPENAI-API.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-**Version notice:** Repository guides currently describe the upcoming TLS-wizard/two-token release. Older published packages may behave differently. Use the documentation included with your installed package. Future releases also attach `tunasgrid-docs-VERSION-PLATFORM.zip` with matching instructions and package checksums.
+Repository guides track a development snapshot and can describe newer features than a published binary. Use the documentation included with your installed version or the matching `tunasgrid-docs-VERSION-PLATFORM.zip` in release Assets. New documentation bundles and application builds include both languages.
 
-Application source code is maintained privately. All documentation linked here is public; no source repository access is required.
+Application source code is private. These guides are public and require no access to the source repository.

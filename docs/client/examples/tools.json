@@ -1,0 +1,29 @@
+[
+  {
+    "name": "print_text",
+    "kind": "command",
+    "description": "Print text with the local printf executable",
+    "executable": "/usr/bin/printf",
+    "arguments": ["%s", "${text}"],
+    "properties": {"text": {"type": "string"}}
+  },
+  {
+    "name": "count_choices",
+    "kind": "javascript",
+    "description": "Count the choices in a chat completion response",
+    "executable": "/absolute/path/to/node",
+    "module": "/absolute/path/to/format.mjs",
+    "export": "countChoices",
+    "properties": {"response": {"type": "object"}}
+  },
+  {
+    "name": "measure_json",
+    "kind": "java",
+    "description": "Measure the byte size of the function arguments",
+    "executable": "/absolute/path/to/jdk/bin/java",
+    "classpath": "/absolute/path/to/compiled-classes",
+    "class": "TextFunctions",
+    "method": "measureJson",
+    "properties": {"response": {"type": "object"}}
+  }
+]

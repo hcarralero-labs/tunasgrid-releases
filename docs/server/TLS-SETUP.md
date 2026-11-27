@@ -1,3 +1,5 @@
+[English](TLS-SETUP.md) | [Español](TLS-SETUP.es.md)
+
 # First-run TLS wizard
 
 TLS setup runs before connections, login, heartbeat, or model initialization. Server and worker use a terminal wizard; Manager and Chat Client use Swing dialogs. Cancellation stops startup. For background services, complete setup interactively first or use the explicit unattended options below.

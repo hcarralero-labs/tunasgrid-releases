@@ -1,3 +1,5 @@
+[English](CONFIGURATION.md) | [Español](CONFIGURATION.es.md)
+
 > **First-run TLS setup:** See [TLS-SETUP.md](TLS-SETUP.md). The wizard creates server identities and manages approved trust automatically; manual keystore/JVM settings below are optional alternatives.
 
 # Configuration files and worker authentication
@@ -32,7 +34,7 @@ work. Both `--name value` and `--name=value` are accepted; options require a val
 | All | `dataDir` |
 | Central | `host`, `port`, `modelId`, `catalog`, `usersFile`, `sessionIdleMinutes`, `adminPasswordFile`, `tlsKeystore`, `tlsPasswordFile` |
 | Worker | `host`, `port`, `modelId`, `modelsDir`, `catalog`, `gpuLayers`, `contextTokens`, `maxModels`, `centralTokenFile`, `workerTokenFile`, `tlsKeystore`, `tlsPasswordFile` |
-| Manager/client | `serverUrl`, `username`, `passwordFile`, `idleMinutes` |
+| Manager/client (deprecated Java) | `serverUrl`, `username`, `passwordFile`, `idleMinutes` |
 | Worker identity | `centralUrl`, `workerId` |
 
 Use each app's existing data environment variable, or `TUNASGRID_DATA_DIR`. Ordinary
