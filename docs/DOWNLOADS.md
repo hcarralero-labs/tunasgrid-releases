@@ -44,14 +44,14 @@ The worker profiles preselect the hardware recommendation and allow additional w
 
 ## Hardware recommendations
 
-Worker packages currently target Linux and Windows x64. Linux packages require glibc 2.39 or later. CPU instruction checks identify machines that need the Linux legacy variant. The CUDA candidate requires a compatible NVIDIA GPU and driver. Intel Arc/Iris Xe/Data Center GPU families may use SYCL. Vulkan is suggested for other GPUs with a reminder to confirm driver support if device capabilities could not be queried.
+Worker packages currently target Linux and Windows x64. Linux packages require glibc 2.39 or later. CPU instruction checks identify machines that need the matching Linux or Windows legacy variant. The CUDA candidate requires a compatible NVIDIA GPU and driver. Intel Arc/Iris Xe/Data Center GPU families may use SYCL. Vulkan is suggested for other GPUs with a reminder to confirm driver support if device capabilities could not be queried.
 
 Recommendations identify an appropriate worker variant. Models must also fit the machine's memory and be supported by the backend. Install the GPU manufacturer's compatible driver; the worker packages include their redistributable runtimes. Configure workers and models through Server Manager after downloading and deploying the grid.
 
 
 ## Install components
 
-The **Installation** tab prepares Central Server, workers (CPU/legacy/CUDA/SYCL/Vulkan), Flutter Server Manager and Flutter Client on the current Linux or Windows computer. Select the component, install it, then use **Install another component** to repeat the flow. Windows does not offer the Linux legacy worker. It retains the Downloads selections when switching tabs.
+The **Installation** tab prepares Central Server, workers (CPU/legacy/CUDA/SYCL/Vulkan), Flutter Server Manager and Flutter Client on the current Linux or Windows computer. Select the component, install it, then use **Install another component** to repeat the flow. Windows offers its own `-cpu-legacy.zip` worker; Linux uses `-cpu-legacy.tar.gz`. Legacy does not relax operating-system requirements. It retains the Downloads selections when switching tabs.
 
 ### Central Server
 

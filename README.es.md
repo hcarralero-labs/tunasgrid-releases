@@ -10,7 +10,7 @@ Ejecuta modelos de IA en tus equipos, coordinados por un servidor central.
 
 [**Descargar paquetes Linux y Windows**](https://github.com/hcarralero-labs/tunasgrid-releases/releases)
 
-Usa el asistente para detectar hardware y descargar/instalar componentes. El central y los workers incluyen Java; Manager, Client y el asistente usan Flutter con sus runtimes. Extrae todo y verifica SHA-256. Los workers admiten CPU, CPU legacy Linux, CUDA, Intel SYCL y Vulkan; las variantes GPU necesitan controladores compatibles. Los pesos se descargan aparte de Hugging Face con sus condiciones de licencia/acceso.
+Usa el asistente para detectar hardware y descargar/instalar componentes. El central y los workers incluyen Java; Manager, Client y el asistente usan Flutter con sus runtimes. Extrae todo y verifica SHA-256. Los workers admiten CPU, CPU legacy (Linux y Windows), CUDA, Intel SYCL y Vulkan; las variantes GPU necesitan controladores compatibles. Los pesos se descargan aparte de Hugging Face con sus condiciones de licencia/acceso.
 
 Server Manager Swing Java y Chat Client Java están **obsoletos**. Las releases de escritorio actuales usan sus sustitutos Flutter.
 

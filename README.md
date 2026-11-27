@@ -8,7 +8,7 @@ Run AI models on your own machines, coordinated by a central server.
 
 [**Download Linux and Windows packages**](https://github.com/hcarralero-labs/tunasgrid-releases/releases)
 
-Use Install Assistant to detect hardware and download/install the components you need. Central Server and model workers include Java; Server Manager, Client and Install Assistant use Flutter with their desktop runtimes. Extract complete archives and verify their SHA-256 checksums. Workers support CPU, Linux legacy CPU, CUDA, Intel SYCL and Vulkan; GPU variants require compatible vendor drivers. Model weights download separately from Hugging Face and have their own license and access conditions.
+Use Install Assistant to detect hardware and download/install the components you need. Central Server and model workers include Java; Server Manager, Client and Install Assistant use Flutter with their desktop runtimes. Extract complete archives and verify their SHA-256 checksums. Workers support CPU, legacy CPU (Linux and Windows), CUDA, Intel SYCL and Vulkan; GPU variants require compatible vendor drivers. Model weights download separately from Hugging Face and have their own license and access conditions.
 
 The Java Swing Server Manager and Java Chat Client are **deprecated**. Current desktop packages use their Flutter replacements.
 

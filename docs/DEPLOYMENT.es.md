@@ -480,7 +480,7 @@ $TngVersion = '0.1.5' # Replace with the release you downloaded
 $TngArchive = "tunasgrid-model-server-$TngVersion-windows-x64-cpu.zip"
 ```
 
-CUDA usa `-cuda-windows.zip`, ajusta `$TngArchive` e instala controlador NVIDIA CUDA 13 compatible. Sus bibliotecas están junto al ejecutable. Vulkan usa `-vulkan-windows.zip` y controlador AMD/Intel/NVIDIA Vulkan 1.2+. SYCL usa `-sycl-windows.zip` y controlador Intel compatible. Incluyen runtimes/cargadores, sin Vulkan/oneAPI separado ni ajustes manuales PATH.
+Para CPU x64 antigua sin instrucciones Haswell usa `-cpu-legacy.zip` y ajusta `$TngArchive`. Incluye JNI Windows x86-64/SSE2 y Java 21; siguen vigentes los requisitos de Windows/Java. CUDA usa `-cuda-windows.zip`, ajusta `$TngArchive` e instala controlador NVIDIA CUDA 13 compatible. Sus bibliotecas están junto al ejecutable. Vulkan usa `-vulkan-windows.zip` y controlador AMD/Intel/NVIDIA Vulkan 1.2+. SYCL usa `-sycl-windows.zip` y controlador Intel compatible. Incluyen runtimes/cargadores, sin Vulkan/oneAPI separado ni ajustes manuales PATH.
 
 Guarda ambos en `assistant`, verifica y extrae:
 
@@ -780,7 +780,7 @@ Adapta IP/ID. `/v1/models` lista el cargado y Chat Completions devuelve JSON `ch
 | GPU Unknown/sin uso | CUDA/controlador correctos, `nvidia-smi`, capas positivas. Varias GPU pueden dejar estimación desconocida; CPU usa backend CPU. |
 | Sin memoria/fallo de carga | Descarga otros de memoria, reduce modelo/capas/contexto o usa CPU; estimaciones orientativas. Revisa errores de arquitectura/backend. |
 | Modelo ausente del chat | Generación cargada en worker saludable/sincronizado; refresca o inicia sesión si caducó. |
-| Instrucción ilegal Linux | CPU legacy si faltan instrucciones; siguen aplicándose SO/glibc. |
+| Instrucción ilegal Linux o Windows | CPU legacy del sistema correspondiente si faltan instrucciones; siguen aplicándose SO/glibc. |
 
 Consulta **Manager → Logs**, `data/INSTANCE/logs/events.jsonl` y consola del propietario. Central/worker comparten ID de petición. No envíes secretos en reportes.
 

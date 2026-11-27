@@ -10,7 +10,7 @@ Para una instalación completa con comandos copiables, configuración TLS y comp
 
 ## Elegir paquetes
 
-Descarga el central, Server Manager Flutter, Chat Client Flutter y un worker por equipo de inferencia. Elige el sistema y backend correctos: CPU, CPU legacy de Linux para procesadores antiguos o CUDA para GPU/controlador NVIDIA compatibles. El central y los workers incluyen Java; los modelos se descargan aparte de Hugging Face y tienen requisitos de acceso y licencia propios.
+Descarga el central, Server Manager Flutter, Chat Client Flutter y un worker por equipo de inferencia. Elige el sistema y backend correctos: CPU, CPU legacy para procesadores antiguos en Linux o Windows, CUDA para GPU/controlador NVIDIA compatibles, Intel SYCL o Vulkan para hardware compatible. El central y los workers incluyen Java; los modelos se descargan aparte de Hugging Face y tienen requisitos de acceso y licencia propios.
 
 Verifica el SHA-256 adjunto y extrae cada archivo completo. Conserva juntos el runtime y sus bibliotecas. Consulta los nombres de ejecutables en la guía de despliegue. Usa `--config /absolute/path/app.properties` para configurar el central y los workers. Las aplicaciones Flutter aceptan `--server-url` o permiten introducir la URL HTTPS del central en la ventana.
 

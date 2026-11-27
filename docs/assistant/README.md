@@ -39,7 +39,7 @@ Translations are in `lib/l10n/app_en.arb`, `app_es.arb` and `app_fr.arb`. Flutte
 ## Hardware recommendations
 
 - Current packages are x64. Linux requires glibc 2.39 or later.
-- Detection checks SSE4.2, AVX, AVX2, BMI2, FMA and F16C. Linux selects legacy CPU when any instruction is missing; Windows reports that a specific build is needed.
+- Detection checks SSE4.2, AVX, AVX2, BMI2, FMA and F16C. Linux and Windows select their legacy CPU worker when any instruction is missing.
 - CUDA 13 requires an NVIDIA GPU with compute capability 7.5+ and an R580+ driver, queried through `nvidia-smi`.
 - Intel Arc, Iris Xe and Data Center Max/Flex are SYCL candidates and need Intel's compute driver.
 - Other GPUs are offered Vulkan. If `vulkaninfo --summary` is available, detection checks for device version 1.2+. Insufficient information prompts users to confirm driver support.
@@ -85,7 +85,7 @@ bash packaging/build-linux.sh -version=0.1.6 -package=assistant
 ./packaging/build-windows.ps1 -version=0.1.6 -package=assistant
 ```
 
-**Linux packages** and **Windows packages** include the app and its tests and remain manual-only. Both workflows accept `assistant` to build only this component. Complete releases contain nine Linux or eight Windows packages, plus hashes and documentation.
+**Linux packages** and **Windows packages** include the app and its tests and remain manual-only. Both workflows accept `assistant` to build only this component. Complete releases contain nine packages for either Linux or Windows, plus hashes and documentation.
 
 ## Central Server installation
 
@@ -123,7 +123,7 @@ Linux generates `.sh`; Windows generates `.cmd` and `.ps1`. Launchers forward ex
 
 ### Workers
 
-1. Select CPU, legacy CPU (Linux), CUDA, SYCL or Vulkan to match the downloaded package. Set a unique ID, central HTTPS URL, bind address, port, certificate DNS/IPs, GPU layers, context and model limit. GPU layers default to 0; Manager controls model loading.
+1. Select CPU, legacy CPU (Linux or Windows), CUDA, SYCL or Vulkan to match the downloaded package. Set a unique ID, central HTTPS URL, bind address, port, certificate DNS/IPs, GPU layers, context and model limit. GPU layers default to 0; Manager controls model loading.
 2. For a self-signed/private-CA central, choose its public PEM and enter the administrator-provided SHA-256 fingerprint. The fingerprint is checked before trust is approved. Installing central earlier in this session pre-fills these fields with its generated certificate. Leaving both blank preserves public-CA trust; private certificates must be approved before connecting.
 3. Install the worker. Each ID gets `apps/workers/ID`, data/repository in `data/workers/ID`, and two 256-bit tokens in `secrets/ID/central.token` and `secrets/ID/worker.token`. The directory is private and files have owner permissions (Windows ACLs or Linux 700/600 modes). Tokens are not written to properties or launchers.
 4. Give the central administrator **only** `certs/workers/ID.pem` and its fingerprint through a trusted channel. Never transfer the private identity or its password. Stop a running central before approving a worker and restart afterward. For example, with generated launchers:

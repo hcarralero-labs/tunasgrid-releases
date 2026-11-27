@@ -45,7 +45,7 @@ Las traducciones están en `lib/l10n/app_en.arb`, `app_es.arb` y `app_fr.arb`. F
 ## Recomendaciones de hardware
 
 - Los paquetes actuales son x64. Los de Linux requieren glibc 2.39 o posterior.
-- Se comprueban SSE4.2, AVX, AVX2, BMI2, FMA y F16C. Linux selecciona CPU legacy si falta alguna instrucción; Windows informa de que hace falta una compilación específica.
+- Se comprueban SSE4.2, AVX, AVX2, BMI2, FMA y F16C. Linux y Windows seleccionan su worker CPU legacy si falta alguna instrucción.
 - CUDA 13 requiere GPU NVIDIA con capacidad de cómputo 7.5 o posterior y controlador R580 o posterior. Se consultan con `nvidia-smi`.
 - Intel Arc, Iris Xe y Data Center Max/Flex son candidatos a SYCL; necesitan el controlador de cómputo Intel.
 - Para otras GPU se propone Vulkan. Si `vulkaninfo --summary` está disponible, se verifica una versión de dispositivo 1.2+. Con información insuficiente se pide confirmar el soporte del controlador.
@@ -93,7 +93,7 @@ bash packaging/build-linux.sh -version=0.1.6 -package=assistant
 ./packaging/build-windows.ps1 -version=0.1.6 -package=assistant
 ```
 
-Los workflows **Linux packages** y **Windows packages** incluyen la app y sus pruebas. Continúan siendo manuales. Ambos workflows permiten elegir `assistant` para construir solamente este componente. Las publicaciones normales incluyen nueve paquetes Linux u ocho Windows, más sus hashes y documentación.
+Los workflows **Linux packages** y **Windows packages** incluyen la app y sus pruebas. Continúan siendo manuales. Ambos workflows permiten elegir `assistant` para construir solamente este componente. Las publicaciones normales incluyen nueve paquetes por plataforma, Linux o Windows, más sus hashes y documentación.
 
 <a id="central-server-installation"></a>
 
@@ -136,7 +136,7 @@ Linux genera `.sh`; Windows genera `.cmd` y `.ps1`. Los archivos de arranque ace
 
 ### Workers
 
-1. Selecciona CPU, CPU legacy (Linux), CUDA, SYCL o Vulkan según el paquete descargado. Define un ID único, URL HTTPS del central, dirección de escucha, puerto, nombres/IP del certificado, capas GPU, contexto y máximo de modelos. Las capas GPU parten de 0; la carga de modelos sigue controlada desde Manager.
+1. Selecciona CPU, CPU legacy (Linux o Windows), CUDA, SYCL o Vulkan según el paquete descargado. Define un ID único, URL HTTPS del central, dirección de escucha, puerto, nombres/IP del certificado, capas GPU, contexto y máximo de modelos. Las capas GPU parten de 0; la carga de modelos sigue controlada desde Manager.
 2. Para un central autofirmado o con CA privada, elige su certificado público PEM y escribe la huella SHA-256 recibida del administrador. La huella se comprueba antes de aprobar el certificado. Si instalaste el central en esta sesión, esos campos se completan con el certificado que acabas de generar. Con ambos campos vacíos se conserva la confianza en CA públicas; los certificados privados se deben aprobar antes de conectar.
 3. Instala el worker. Cada ID tiene su aplicación en `apps/workers/ID`, datos y repositorio en `data/workers/ID`, y dos tokens de 256 bits en `secrets/ID/central.token` y `secrets/ID/worker.token`. La carpeta es privada y los archivos tienen permisos de propietario (ACL de Windows o modos 700/600 en Linux). No se guardan tokens en las propiedades ni en los scripts.
 4. Entrega al administrador del central **solo** el certificado público `certs/workers/ID.pem` y su huella por un canal de confianza. No transfieras la identidad privada ni su contraseña. Si el central está activo, detenlo antes de aprobar el worker y reinícialo después. Con los scripts generados se puede ejecutar, por ejemplo:

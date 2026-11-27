@@ -432,7 +432,7 @@ $TngVersion = '0.1.5' # Replace with the release you downloaded
 $TngArchive = "tunasgrid-model-server-$TngVersion-windows-x64-cpu.zip"
 ```
 
-For a CUDA worker, download the `-cuda-windows.zip` variant and set `$TngArchive` to that filename. Install a CUDA-13-compatible NVIDIA driver. Current packages bundle the CUDA libraries beside the launcher. For Vulkan, choose `-vulkan-windows.zip` and install a compatible AMD/Intel/NVIDIA GPU driver with Vulkan 1.2+. For Intel SYCL choose `-sycl-windows.zip`, install the supported Intel GPU compute driver. Both packages include their runtime libraries and loaders beside the launcher, so separate Vulkan/oneAPI installation and manual PATH changes are unnecessary.
+For an older x64 CPU missing Haswell instructions, use `-cpu-legacy.zip` and set `$TngArchive` to that filename. It includes a Windows x86-64/SSE2 JNI build and Java 21; supported Windows/Java requirements still apply. For a CUDA worker, download the `-cuda-windows.zip` variant and set `$TngArchive` to that filename. Install a CUDA-13-compatible NVIDIA driver. Current packages bundle the CUDA libraries beside the launcher. For Vulkan, choose `-vulkan-windows.zip` and install a compatible AMD/Intel/NVIDIA GPU driver with Vulkan 1.2+. For Intel SYCL choose `-sycl-windows.zip`, install the supported Intel GPU compute driver. Both packages include their runtime libraries and loaders beside the launcher, so separate Vulkan/oneAPI installation and manual PATH changes are unnecessary.
 
 Save both downloads in `assistant`, then verify and extract:
 
@@ -700,7 +700,7 @@ Replace the IP and model ID if you used different values. `/v1/models` should li
 | GPU information Unknown / no GPU use | Correct CUDA package/driver; working `nvidia-smi`; positive GPU layers when loading. Multiple GPU visibility can make estimates unknown; CPU packages always use the CPU backend. |
 | Out of memory / loading failure | Unload another model, choose a smaller one, reduce GPU layers/context or use CPU. Catalog estimates are advisory. Check worker logs for architecture/backend errors. |
 | Chat model missing | It must be loaded on a healthy synchronized worker; it must be a generation model. Refresh or log in again if the session expired. |
-| Linux illegal instruction | Select the legacy CPU worker for unsupported CPU instruction sets; host OS/glibc requirements still apply. |
+| Illegal instruction on Linux or Windows | Select the matching operating system’s legacy CPU worker for unsupported CPU instruction sets; host OS/glibc requirements still apply. |
 
 Read **Manager → Logs**, or the owning host's `data/INSTANCE/logs/events.jsonl` and console. Central and worker logs share request IDs for routed requests. Keep credentials and private keys out of support reports.
 

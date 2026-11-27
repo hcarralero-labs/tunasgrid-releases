@@ -54,7 +54,7 @@ Los perfiles con worker preseleccionan la recomendación y permiten marcar varia
 
 ## Recomendaciones de hardware
 
-Los paquetes actuales son Linux/Windows x64; Linux requiere glibc 2.39+. Las instrucciones CPU identifican necesidad de legacy Linux. CUDA exige NVIDIA/controlador compatibles. Intel Arc/Iris Xe/Data Center puede usar SYCL. Para otras GPU se sugiere Vulkan y confirmar controlador si no se pudieron consultar capacidades.
+Los paquetes actuales son Linux/Windows x64; Linux requiere glibc 2.39+. Las instrucciones CPU identifican necesidad de la variante legacy correspondiente, Linux o Windows. CUDA exige NVIDIA/controlador compatibles. Intel Arc/Iris Xe/Data Center puede usar SYCL. Para otras GPU se sugiere Vulkan y confirmar controlador si no se pudieron consultar capacidades.
 
 La recomendación elige variante, no garantiza memoria ni compatibilidad del modelo. Instala controlador compatible del fabricante; los paquetes incluyen runtimes redistribuibles. Administra workers/modelos con Manager después de desplegar.
 
@@ -62,7 +62,7 @@ La recomendación elige variante, no garantiza memoria ni compatibilidad del mod
 
 ## Instalar componentes
 
-**Installation** prepara central, workers CPU/legacy/CUDA/SYCL/Vulkan, Manager y Client Flutter en el equipo Linux/Windows. Elige componente y repite con **Install another component**. Windows no ofrece legacy Linux. Se conservan selecciones de Downloads al cambiar pestaña.
+**Installation** prepara central, workers CPU/legacy/CUDA/SYCL/Vulkan, Manager y Client Flutter en el equipo Linux/Windows. Elige componente y repite con **Install another component**. Windows ofrece su worker `-cpu-legacy.zip`; Linux usa `-cpu-legacy.tar.gz`. Legacy no reduce los requisitos del sistema operativo. Se conservan selecciones de Downloads al cambiar pestaña.
 
 ### Central Server
 
