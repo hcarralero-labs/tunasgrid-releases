@@ -10,7 +10,7 @@ Cliente Linux/Windows para el central. Chat usa modelos de generación cargados.
 
 ## Compilar e iniciar
 
-Usa Flutter 3.38+ y herramientas de escritorio de la plataforma. Linux necesita Clang, CMake, Ninja, pkg-config, cabeceras GTK 3, `libmpv-dev`, `libepoxy-dev`. La reproducción usa libmpv del sistema (`libmpv2` en Ubuntu 24.04). Windows necesita Visual Studio con **Desktop development with C++**. Desde este directorio:
+Usa Flutter 3.47.2 y herramientas de escritorio de la plataforma. Linux necesita Clang, CMake, Ninja, pkg-config, cabeceras GTK 3, `libmpv-dev`, `libepoxy-dev`. La reproducción usa libmpv del sistema (`libmpv2` en Ubuntu 24.04). Windows necesita Visual Studio con **Desktop development with C++**. Desde este directorio:
 
 Linux:
 

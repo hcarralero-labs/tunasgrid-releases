@@ -18,7 +18,7 @@ The release Server Manager is a native desktop app for Linux and Windows. It con
 
 ## Linux
 
-Development requires Flutter with Linux desktop support, clang, CMake, Ninja, pkg-config and GTK 3 development headers. Tested with Flutter **3.38.1 / Dart 3.10.0** on Ubuntu 24.04. The application uses the SDK's Linux GTK embedder; actual interaction and graphics behavior on NVIDIA/Wayland still need a desktop smoke test.
+Development requires Flutter with Linux desktop support, Python 3.12+, clang, CMake, Ninja, pkg-config and GTK 3 development headers. Tested with Flutter **3.47.2 / Dart 3.13.2** on Ubuntu 24.04. The application uses the SDK's Linux GTK embedder; actual interaction and graphics behavior on NVIDIA/Wayland still need a desktop smoke test.
 
 ```bash
 cd /home/hcarralero/projects/tunasgrid/tunasgrid-server-manager
@@ -44,7 +44,7 @@ The build script runs dependency resolution, analysis and tests before compiling
 
 ## Windows
 
-Build on Windows with Flutter and Visual Studio's **Desktop development with C++** workload. Windows compilation cannot be validated on the Linux development host.
+Build on Windows with Flutter, Python 3.12+ and Visual Studio's **Desktop development with C++** workload. Windows compilation cannot be validated on the Linux development host.
 
 ```powershell
 Set-Location C:/path/to/tunasgrid/tunasgrid-server-manager
@@ -91,6 +91,6 @@ The Linux executable is built locally. Windows compilation/native UI interaction
 
 ## GitHub Actions
 
-Run **Actions → Linux packages → Run workflow** or **Actions → Windows packages → Run workflow** in the private source repository. Choose an unpublished version and `package=manager` to build this app, or `all` for the complete platform release. Both workflows also support the Client and Install Assistant. They pin Flutter 3.38.1, run analysis/tests, and invoke the same `build.sh` / `build.ps1` used locally. Windows desktop jobs use `windows-2022` with Visual Studio 2022. No build starts on a commit, push or tag.
+Run **Actions → Linux packages → Run workflow** or **Actions → Windows packages → Run workflow** in the private source repository. Choose an unpublished version and `package=manager` to build this app, or `all` for the complete platform release. Both workflows also support the Client and Install Assistant. They pin Flutter 3.47.2, run analysis/tests, and invoke the same `build.sh` / `build.ps1` used locally. Windows desktop jobs use `windows-2022` with Visual Studio 2022. No build starts on a commit, push or tag.
 
 Selected packages and SHA-256 files are retained as workflow artifacts for 14 days and uploaded to draft `vVERSION` in `hcarralero-labs/tunasgrid-releases`, using `TUNASGRID_RELEASES_TOKEN`. Build jobs do not receive the token. Matching documentation is in `tunasgrid-docs-VERSION-linux.zip` or `-windows.zip`. The release remains a draft until published manually; existing published releases cannot be overwritten.

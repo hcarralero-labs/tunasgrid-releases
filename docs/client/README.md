@@ -6,7 +6,7 @@ A Linux and Windows desktop client for the TunasGrid central server. The Chat ta
 
 ## Build and launch
 
-Use Flutter 3.38 or newer with desktop tooling for your platform. On Linux, install Clang, CMake, Ninja, pkg-config, the GTK 3 development headers, `libmpv-dev` and `libepoxy-dev`. Linux playback uses the system libmpv library (`libmpv2` on Ubuntu 24.04). On Windows, install Visual Studio with the **Desktop development with C++** workload. Run these commands from this directory.
+Use Flutter 3.47.2 with desktop tooling for your platform. On Linux, install Clang, CMake, Ninja, pkg-config, the GTK 3 development headers, `libmpv-dev` and `libepoxy-dev`. Linux playback uses the system libmpv library (`libmpv2` on Ubuntu 24.04). On Windows, install Visual Studio with the **Desktop development with C++** workload. Run these commands from this directory.
 
 Linux
 

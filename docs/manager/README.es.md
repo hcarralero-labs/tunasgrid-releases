@@ -22,7 +22,7 @@ Server Manager de las releases es una aplicación de escritorio nativa para Linu
 
 ## Linux
 
-Desarrollo: Flutter Linux, clang, CMake, Ninja, pkg-config y GTK 3 de desarrollo. Probado con **Flutter 3.38.1 / Dart 3.10.0**, Ubuntu 24.04. Usa el integrador GTK Linux del SDK; la interacción real NVIDIA/Wayland necesita comprobación de escritorio.
+Desarrollo: Flutter Linux, Python 3.12+, clang, CMake, Ninja, pkg-config y GTK 3 de desarrollo. Probado con **Flutter 3.47.2 / Dart 3.13.2**, Ubuntu 24.04. Usa el integrador GTK Linux del SDK; la interacción real NVIDIA/Wayland necesita comprobación de escritorio.
 
 ```bash
 cd /home/hcarralero/projects/tunasgrid/tunasgrid-server-manager
@@ -48,7 +48,7 @@ El script resuelve dependencias, analiza y prueba antes de compilar. Crea el bun
 
 ## Windows
 
-Compila en Windows con Flutter y Visual Studio **Desktop development with C++**. No se valida compilación Windows desde el equipo Linux.
+Compila en Windows con Flutter, Python 3.12+ y Visual Studio **Desktop development with C++**. No se valida compilación Windows desde el equipo Linux.
 
 ```powershell
 Set-Location C:/path/to/tunasgrid/tunasgrid-server-manager
@@ -101,6 +101,6 @@ Se compila Linux localmente. La compilación/interacción nativa Windows requier
 
 ## GitHub Actions
 
-Ejecuta **Actions → Linux packages → Run workflow** o **Actions → Windows packages → Run workflow** en el repositorio privado. Selecciona versión sin publicar y `package=manager`, o `all` para toda la plataforma. Incluyen Client y asistente de instalación, fijan Flutter 3.38.1, ejecutan análisis/pruebas y los mismos `build.sh` / `build.ps1`. Windows usa `windows-2022` con Visual Studio 2022. Commit, push o tag no inician compilación.
+Ejecuta **Actions → Linux packages → Run workflow** o **Actions → Windows packages → Run workflow** en el repositorio privado. Selecciona versión sin publicar y `package=manager`, o `all` para toda la plataforma. Incluyen Client y asistente de instalación, fijan Flutter 3.47.2, ejecutan análisis/pruebas y los mismos `build.sh` / `build.ps1`. Windows usa `windows-2022` con Visual Studio 2022. Commit, push o tag no inician compilación.
 
 Los seleccionados y SHA-256 se conservan 14 días como artifacts y se cargan a `vVERSION` borrador de `hcarralero-labs/tunasgrid-releases` con `TUNASGRID_RELEASES_TOKEN`. Los jobs de compilación no lo reciben. La documentación correspondiente es `tunasgrid-docs-VERSION-linux.zip` o `-windows.zip`. Se publica manualmente y no se sobrescriben releases publicadas.

@@ -61,7 +61,7 @@ Referencias de compatibilidad: [CUDA 13](https://docs.nvidia.com/cuda/archive/13
 
 ## Compilar y ejecutar localmente
 
-Requiere Flutter 3.38.1/Dart 3.10 y las herramientas de escritorio de la plataforma. Linux necesita clang, CMake, Ninja, pkg-config y GTK 3 de desarrollo. Windows necesita Visual Studio C++/Windows SDK, PowerShell 7 y Python 3.12+ para crear el ZIP. El script de Windows incluye los redistribuibles de Visual C++ junto con la app.
+Requiere Flutter 3.47.2/Dart 3.13.2 y las herramientas de escritorio de la plataforma. Linux necesita clang, CMake, Ninja, pkg-config y GTK 3 de desarrollo. Windows necesita Visual Studio C++/Windows SDK, PowerShell 7 y Python 3.12+ para crear el ZIP. El script de Windows incluye los redistribuibles de Visual C++ junto con la app.
 
 Desde este directorio:
 
