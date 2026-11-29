@@ -2,7 +2,7 @@
 
 # TunasGrid Install Assistant
 
-A Flutter app for Linux and Windows x64 that detects local hardware, recommends a worker, and downloads and installs selected components from public [tunasgrid-releases](https://github.com/hcarralero-labs/tunasgrid-releases/releases).
+A desktop app for Linux and Windows x64 that detects local hardware, recommends a worker, and downloads and installs selected components from public [tunasgrid-releases](https://github.com/hcarralero-labs/tunasgrid-releases/releases).
 
 ## Usage
 
@@ -116,8 +116,8 @@ Choose **Component to install** under **Installation**. Verified downloads fill 
 | --- | --- | --- |
 | Central | `config/server.properties`, `data/server` | `start-central.sh`, `.cmd`, `.ps1` |
 | Worker, ID `worker-01` | `config/workers/worker-01.properties`, `data/workers/worker-01/models` | `start-worker-01.sh`, `.cmd`, `.ps1` |
-| Manager | `config/manager.properties`, `data/manager-flutter` | `start-manager.sh`, `.cmd`, `.ps1` |
-| Client | URL and directory in the launcher; data in `data/client-flutter` | `start-client.sh`, `.cmd`, `.ps1` |
+| Manager | `config/manager.properties`, `data/manager` | `start-manager.sh`, `.cmd`, `.ps1` |
+| Client | URL and directory in the launcher; data in `data/client` | `start-client.sh`, `.cmd`, `.ps1` |
 
 Linux generates `.sh`; Windows generates `.cmd` and `.ps1`. Launchers forward extra arguments. Results show the exact copyable command. Packages are extracted completely, including runtimes and libraries. Linux requires GTK 3; Client needs libmpv for media playback.
 

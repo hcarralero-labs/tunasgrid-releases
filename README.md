@@ -8,9 +8,9 @@ Run AI models on your own machines, coordinated by a central server.
 
 [**Download Linux and Windows packages**](https://github.com/hcarralero-labs/tunasgrid-releases/releases)
 
-Use Install Assistant to detect hardware and download/install the components you need. Central Server and model workers include Java; Server Manager, Client and Install Assistant use Flutter with their desktop runtimes. Extract complete archives and verify their SHA-256 checksums. Workers support CPU, legacy CPU (Linux and Windows), CUDA, Intel SYCL and Vulkan; GPU variants require compatible vendor drivers. Model weights download separately from Hugging Face and have their own license and access conditions.
+Use Install Assistant to detect hardware and download/install the components you need. Central Server and model workers include Java; Server Manager, Client and Install Assistant include their desktop runtimes. Extract complete archives and verify their SHA-256 checksums. Workers support CPU, legacy CPU (Linux and Windows), CUDA, Intel SYCL and Vulkan; GPU variants require compatible vendor drivers. Model weights download separately from Hugging Face and have their own license and access conditions.
 
-The Java Swing Server Manager and Java Chat Client are **deprecated**. Current desktop packages use their Flutter replacements.
+The Java Swing Server Manager and Java Chat Client are **deprecated**. Current desktop packages use their current replacements.
 
 ## Documentation
 
@@ -22,8 +22,8 @@ All guides are available in **English and Spanish**. Use the language links at t
 - [Quick start](docs/QUICKSTART.md)
 - [TLS certificates and trust](docs/server/TLS-SETUP.md)
 - [Worker registration and two-token authentication](docs/server/WORKER-SECURITY.md)
-- [Flutter Server Manager](docs/manager/FLUTTER.md)
-- [Flutter Client](docs/client/FLUTTER.md)
+- [Server Manager](docs/manager/README.md)
+- [Client](docs/client/README.md)
 - [API keys](docs/server/API-KEYS.md) and [compatible API routes](docs/server/OPENAI-API.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 

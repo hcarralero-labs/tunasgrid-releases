@@ -51,7 +51,7 @@ Recommendations identify an appropriate worker variant. Models must also fit the
 
 ## Install components
 
-The **Installation** tab prepares Central Server, workers (CPU/legacy/CUDA/SYCL/Vulkan), Flutter Server Manager and Flutter Client on the current Linux or Windows computer. Select the component, install it, then use **Install another component** to repeat the flow. Windows offers its own `-cpu-legacy.zip` worker; Linux uses `-cpu-legacy.tar.gz`. Legacy does not relax operating-system requirements. It retains the Downloads selections when switching tabs.
+The **Installation** tab prepares Central Server, workers (CPU/legacy/CUDA/SYCL/Vulkan), Server Manager and Client on the current Linux or Windows computer. Select the component, install it, then use **Install another component** to repeat the flow. Windows offers its own `-cpu-legacy.zip` worker; Linux uses `-cpu-legacy.tar.gz`. Legacy does not relax operating-system requirements. It retains the Downloads selections when switching tabs.
 
 ### Central Server
 

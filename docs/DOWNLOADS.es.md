@@ -62,7 +62,7 @@ La recomendación elige variante, no garantiza memoria ni compatibilidad del mod
 
 ## Instalar componentes
 
-**Installation** prepara central, workers CPU/legacy/CUDA/SYCL/Vulkan, Manager y Client Flutter en el equipo Linux/Windows. Elige componente y repite con **Install another component**. Windows ofrece su worker `-cpu-legacy.zip`; Linux usa `-cpu-legacy.tar.gz`. Legacy no reduce los requisitos del sistema operativo. Se conservan selecciones de Downloads al cambiar pestaña.
+**Installation** prepara central, workers CPU/legacy/CUDA/SYCL/Vulkan, Manager y Client en el equipo Linux/Windows. Elige componente y repite con **Install another component**. Windows ofrece su worker `-cpu-legacy.zip`; Linux usa `-cpu-legacy.tar.gz`. Legacy no reduce los requisitos del sistema operativo. Se conservan selecciones de Downloads al cambiar pestaña.
 
 ### Central Server
 

@@ -1,10 +1,10 @@
-[English](FLUTTER.md) | [Español](FLUTTER.es.md)
+[English](README.md) | [Español](README.es.md)
 
-<a id="tunasgrid-server-manager--flutter-desktop"></a>
+<a id="tunasgrid-server-manager"></a>
 
-# TunasGrid Server Manager — escritorio Flutter
+# TunasGrid Server Manager
 
-Server Manager de las releases es Flutter nativo Linux/Windows. Conecta al **central `tunasgrid-server`**, que autentica usuarios, administra catálogo, coordina workers e impone permisos. No necesita cambios de API. Swing permanece como referencia; las releases usan Flutter.
+Server Manager de las releases es una aplicación de escritorio nativa para Linux/Windows. Conecta al **central `tunasgrid-server`**, que autentica usuarios, administra catálogo, coordina workers e impone permisos. No necesita cambios de API. Swing permanece como referencia en `deprecated/`; las releases usan la aplicación de escritorio actual.
 
 <a id="available-features"></a>
 
@@ -25,7 +25,7 @@ Server Manager de las releases es Flutter nativo Linux/Windows. Conecta al **cen
 Desarrollo: Flutter Linux, clang, CMake, Ninja, pkg-config y GTK 3 de desarrollo. Probado con **Flutter 3.38.1 / Dart 3.10.0**, Ubuntu 24.04. Usa el integrador GTK Linux del SDK; la interacción real NVIDIA/Wayland necesita comprobación de escritorio.
 
 ```bash
-cd /home/hcarralero/projects/tunasgrid/tunasgrid-server-manager-flutter
+cd /home/hcarralero/projects/tunasgrid/tunasgrid-server-manager
 ./build.sh -version=0.1.5
 ./run.sh --config config/manager.properties
 ```
@@ -34,7 +34,7 @@ Cambia `serverUrl` por el central. Para un despliegue existente usa origen HTTPS
 
 ```bash
 ./run.sh --server-url https://192.168.68.140:8080 --username admin \
-  --data-dir "$HOME/TunasGrid/data/manager-flutter"
+  --data-dir "$HOME/TunasGrid/data/manager"
 ```
 
 `run.sh` inicia la versión release y conserva el directorio de trabajo. Para desarrollo/recarga:
@@ -44,14 +44,14 @@ flutter run -d linux --dart-entrypoint-args=--config \
   --dart-entrypoint-args=config/manager.properties
 ```
 
-El script resuelve dependencias, analiza y prueba antes de compilar. Crea el bundle completo y tar.gz con SHA-256 en `dist/` del proyecto. Conserva toda la carpeta y ejecuta `tunasgrid-server-manager-flutter`. No requiere Java, JetBrains Runtime ni SDK Flutter para ejecutar. Sí escritorio Linux compatible GTK 3/OpenGL y glibc; no incluye controlador gráfico ni todas las bibliotecas GTK del sistema.
+El script resuelve dependencias, analiza y prueba antes de compilar. Crea el bundle completo y tar.gz con SHA-256 en `dist/` del proyecto. Conserva toda la carpeta y ejecuta `tunasgrid-server-manager`. No requiere Java, JetBrains Runtime ni SDK Flutter para ejecutar. Sí escritorio Linux compatible GTK 3/OpenGL y glibc; no incluye controlador gráfico ni todas las bibliotecas GTK del sistema.
 
 ## Windows
 
 Compila en Windows con Flutter y Visual Studio **Desktop development with C++**. No se valida compilación Windows desde el equipo Linux.
 
 ```powershell
-Set-Location C:/path/to/tunasgrid/tunasgrid-server-manager-flutter
+Set-Location C:/path/to/tunasgrid/tunasgrid-server-manager
 ./build.ps1 -Version 0.1.5
 ./run.ps1 -Config config/manager.properties
 ```
@@ -69,7 +69,7 @@ ZIP y SHA-256 se crean en `dist/` del proyecto. Mantén DLL, `data/` y ejecutabl
 5. En Catalog selecciona worker y modelo, completa licencia/acceso, aporta token de lectura si hace falta y descarga/verifica/carga en ese worker.
 6. Administra en Active clients, Model servers, Users, Logs. Logout limpia token HF y estado mostrado. Se descartan resultados de sesiones/selecciones anteriores.
 
-Flutter tiene almacén propio y no importa silenciosamente el de Java. Solo se importan/eliminan certificados sin sesión iniciada. Secretos de sesión/API/HF no se guardan en preferencias ni logs. Logout intenta revocar; tras cierre forzado el central caducará la sesión.
+Server Manager tiene almacén propio y no importa silenciosamente el de Java. Solo se importan/eliminan certificados sin sesión iniciada. Secretos de sesión/API/HF no se guardan en preferencias ni logs. Logout intenta revocar; tras cierre forzado el central caducará la sesión.
 
 <a id="configuration-and-data"></a>
 
@@ -77,12 +77,12 @@ Flutter tiene almacén propio y no importa silenciosamente el de Java. Solo se i
 
 Opciones: `--config`, `--server-url`, `--username`, `--data-dir`, `--idle-minutes`, con `--name value` o `--name=value`. Configuración `.properties` UTF-8 estilo Java; ignora opciones exclusivas JVM. Rechaza propiedades de credenciales: introdúcelas en la interfaz.
 
-Prioridad: CLI → entorno → configuración explícita → preferencias/predeterminado. Variables: `TUNASGRID_CONFIG`, `TUNASGRID_SERVER_URL`, `TUNASGRID_USERNAME`, `TUNASGRID_MANAGER_FLUTTER_DATA`, `TUNASGRID_IDLE_MINUTES`. Rutas relativas desde directorio de arranque; no se expanden `~` ni variables dentro de propiedades.
+Prioridad: CLI → entorno → configuración explícita → preferencias/predeterminado. Variables: `TUNASGRID_CONFIG`, `TUNASGRID_SERVER_URL`, `TUNASGRID_USERNAME`, `TUNASGRID_MANAGER_DATA`, `TUNASGRID_IDLE_MINUTES`. Rutas relativas desde directorio de arranque; no se expanden `~` ni variables dentro de propiedades.
 
 Predeterminados:
 
-- Linux: `~/.tunasgrid/server-manager-flutter`.
-- Windows: `%LOCALAPPDATA%/TunasGrid/server-manager-flutter`.
+- Linux: `~/.tunasgrid/server-manager`.
+- Windows: `%LOCALAPPDATA%/TunasGrid/server-manager`.
 
 Solo se guardan URL/usuario en `connection.json`. Certificados públicos aprobados en `certificates/`. `events.jsonl` rota a 5 MiB con cuatro copias; el visor conserva 500 entradas. No se guardan modelos ni secretos de worker localmente. Usa `--data-dir` diferentes para instancias independientes.
 
@@ -97,10 +97,10 @@ flutter test
 
 Cubren roles/caducidad, respuestas antiguas y selección, capacidad/acciones, consentimiento de licencia, restricciones de origen/redirección y HTTPS local real con certificados desechables. No conectan a grids existentes ni usan credenciales reales. Las claves privadas de prueba son públicas intencionalmente y no se empaquetan.
 
-Se compila Linux localmente. La compilación/interacción nativa Windows requiere validación en Windows. Las releases actuales usan este Manager Flutter.
+Se compila Linux localmente. La compilación/interacción nativa Windows requiere validación en Windows. Las releases actuales usan este Manager.
 
 ## GitHub Actions
 
-Ejecuta **Actions → Linux packages → Run workflow** o **Actions → Windows packages → Run workflow** en el repositorio privado. Selecciona versión sin publicar y `package=manager`, o `all` para toda la plataforma. Incluyen Client y asistente Flutter, fijan Flutter 3.38.1, ejecutan análisis/pruebas y los mismos `build.sh` / `build.ps1`. Windows usa `windows-2022` con Visual Studio 2022. Commit, push o tag no inician compilación.
+Ejecuta **Actions → Linux packages → Run workflow** o **Actions → Windows packages → Run workflow** en el repositorio privado. Selecciona versión sin publicar y `package=manager`, o `all` para toda la plataforma. Incluyen Client y asistente de instalación, fijan Flutter 3.38.1, ejecutan análisis/pruebas y los mismos `build.sh` / `build.ps1`. Windows usa `windows-2022` con Visual Studio 2022. Commit, push o tag no inician compilación.
 
 Los seleccionados y SHA-256 se conservan 14 días como artifacts y se cargan a `vVERSION` borrador de `hcarralero-labs/tunasgrid-releases` con `TUNASGRID_RELEASES_TOKEN`. Los jobs de compilación no lo reciben. La documentación correspondiente es `tunasgrid-docs-VERSION-linux.zip` o `-windows.zip`. Se publica manualmente y no se sobrescriben releases publicadas.

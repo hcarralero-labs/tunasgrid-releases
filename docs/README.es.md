@@ -28,8 +28,8 @@ Usa el [asistente de instalación](DOWNLOADS.es.md) para detectar el hardware y 
 | --- | --- | --- |
 | Servidor central | [Opciones](server/CONFIGURATION.es.md) | [Registros](server/LOGGING.es.md) |
 | Worker de modelos | [Opciones](worker/CONFIGURATION.es.md) | [Registros](worker/LOGGING.es.md) |
-| Server Manager | [Guía Flutter Manager](manager/FLUTTER.es.md) | [Registros](server/LOGGING.es.md) |
-| Chat Client | [Guía Flutter Client](client/FLUTTER.es.md) | — |
+| Server Manager | [Guía Manager](manager/README.es.md) | [Registros](server/LOGGING.es.md) |
+| Chat Client | [Guía Client](client/README.es.md) | — |
 | Asistente de instalación | [Guía de instalación](assistant/README.es.md) | [Descarga e instalación](DOWNLOADS.es.md) |
 
 [Descargar releases](https://github.com/hcarralero-labs/tunasgrid-releases/releases). No se necesita acceso al repositorio privado de fuentes.

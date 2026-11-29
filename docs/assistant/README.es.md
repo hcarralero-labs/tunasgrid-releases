@@ -129,8 +129,8 @@ En **Installation** elige **Component to install**. El paquete y su SHA-256 se c
 | --- | --- | --- |
 | Central | `config/server.properties`, `data/server` | `start-central.sh`, `.cmd`, `.ps1` |
 | Worker, ID `worker-01` | `config/workers/worker-01.properties`, `data/workers/worker-01/models` | `start-worker-01.sh`, `.cmd`, `.ps1` |
-| Manager | `config/manager.properties`, `data/manager-flutter` | `start-manager.sh`, `.cmd`, `.ps1` |
-| Client | URL y directorio en el archivo de arranque; datos en `data/client-flutter` | `start-client.sh`, `.cmd`, `.ps1` |
+| Manager | `config/manager.properties`, `data/manager` | `start-manager.sh`, `.cmd`, `.ps1` |
+| Client | URL y directorio en el archivo de arranque; datos en `data/client` | `start-client.sh`, `.cmd`, `.ps1` |
 
 Linux genera `.sh`; Windows genera `.cmd` y `.ps1`. Los archivos de arranque aceptan argumentos adicionales. El resultado muestra el comando exacto para copiar. Los paquetes se extraen completos, incluyendo runtimes y bibliotecas. En Linux se requiere GTK 3 y Client necesita libmpv para reproducción multimedia.
 

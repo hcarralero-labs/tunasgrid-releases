@@ -1,6 +1,6 @@
-[English](FLUTTER.md) | [Español](FLUTTER.es.md)
+[English](README.md) | [Español](README.es.md)
 
-# TunasGrid Flutter Client
+# TunasGrid Client
 
 A Linux and Windows desktop client for the TunasGrid central server. The Chat tab uses your loaded generation models. The API workbench sends JSON requests and lets you use locally configured programs and library functions in a follow-up.
 
@@ -33,7 +33,7 @@ Keep the executable with the other files in its build output directory. For deve
 3. Completed exchanges save automatically. **Save locally** saves the current conversation on demand. Select a saved conversation in the left sidebar to reopen it, including while offline.
 4. If the worker reaches a generation limit, the chat marks the answer as incomplete. **Continue response** asks the same model to resume using an excerpt of the question and the end of the answer so the new request has room to generate. The saved conversation retains the full text.
 
-Conversations are plain JSON under `~/.tunasgrid/client-flutter/conversations` on Linux or `%LOCALAPPDATA%\TunasGrid\client-flutter\conversations` on Windows. Use `--data-dir <directory>` to choose another location. The app keeps account credentials and API keys in memory.
+Conversations are plain JSON under `~/.tunasgrid/client/conversations` on Linux or `%LOCALAPPDATA%\TunasGrid\client\conversations` on Windows. Use `--data-dir <directory>` to choose another location. The app keeps account credentials and API keys in memory.
 
 ## Read replies and preview media
 
@@ -76,7 +76,7 @@ Run `flutter analyze` and `flutter test` from this directory. Set `TUNASGRID_TES
 
 ## Versioned local packages
 
-From the repository root, build this Flutter client with the same builder used by GitHub Actions:
+From the repository root, build this client with the same builder used by GitHub Actions:
 
 ```bash
 bash packaging/build-linux.sh -version=0.1.6 -package=client

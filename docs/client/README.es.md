@@ -1,8 +1,8 @@
-[English](FLUTTER.md) | [Español](FLUTTER.es.md)
+[English](README.md) | [Español](README.es.md)
 
-<a id="tunasgrid-flutter-client"></a>
+<a id="tunasgrid-client"></a>
 
-# Cliente Flutter de TunasGrid
+# Cliente de TunasGrid
 
 Cliente Linux/Windows para el central. Chat usa modelos de generación cargados. El banco de pruebas API envía JSON y permite utilizar programas y funciones locales en una petición posterior.
 
@@ -39,7 +39,7 @@ Conserva juntos ejecutable y archivos de salida. Para desarrollar usa `flutter r
 3. Los intercambios terminados se guardan automáticamente. **Save locally** guarda bajo demanda. La barra izquierda reabre conversaciones guardadas, incluso sin conexión.
 4. Si se alcanza el límite de generación, se marca la respuesta incompleta. **Continue response** pide continuar al mismo modelo con un extracto de la pregunta y el final de la respuesta para dejar espacio. La conversación guardada conserva el texto completo.
 
-Los JSON de conversaciones están en `~/.tunasgrid/client-flutter/conversations` Linux o `%LOCALAPPDATA%\TunasGrid\client-flutter\conversations` Windows. `--data-dir <directory>` cambia ubicación. Credenciales y claves API permanecen en memoria.
+Los JSON de conversaciones están en `~/.tunasgrid/client/conversations` Linux o `%LOCALAPPDATA%\TunasGrid\client\conversations` Windows. `--data-dir <directory>` cambia ubicación. Credenciales y claves API permanecen en memoria.
 
 <a id="read-replies-and-preview-media"></a>
 

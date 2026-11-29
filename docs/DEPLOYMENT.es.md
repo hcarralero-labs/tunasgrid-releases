@@ -8,7 +8,7 @@ Instala **un servidor principal (central), Server Manager, uno o más workers y 
 
 **Edición:** reorganizada el 2026-11-04 según cambios locales previos a publicar sus binarios. Requiere asistente TLS, dos tokens, catálogo de veinte modelos y evaluación de hardware. Usa aplicaciones/documentación de **una misma release compatible**. `0.1.5` es un ejemplo: sustituye por tu versión compatible descargada.
 
-El [asistente de instalación](DOWNLOADS.es.md) opcional detecta hardware, recomienda workers, descarga con SHA-256 y prepara central, workers por instancia, Manager y Client Flutter, con configuración, confianza y scripts. Descarga primero su archivo Linux/Windows x64 de Assets.
+El [asistente de instalación](DOWNLOADS.es.md) opcional detecta hardware, recomienda workers, descarga con SHA-256 y prepara central, workers por instancia, Manager y Client, con configuración, confianza y scripts. Descarga primero su archivo Linux/Windows x64 de Assets.
 
 Lee [Información global](#1-global-information) y elige sistema por equipo.
 
@@ -29,8 +29,8 @@ Después: [Modelos](#6-model-management), [Verificar](#7-verify-the-grid) y [Ope
 | --- | --- | --- |
 | `tunasgrid-server` | Usuarios, sesiones, catálogo, registro y encaminamiento | Equipo central; sin GPU |
 | `tunasgrid-model-server` | Descargar, verificar, cargar y ejecutar; informa hardware | Cada equipo de inferencia |
-| `tunasgrid-server-manager-flutter` | Administración gráfica del grid | Escritorio Linux/Windows del administrador |
-| `tunasgrid-client-flutter` | Login y conversaciones con modelos cargados | Escritorio Linux/Windows de cada usuario |
+| `tunasgrid-server-manager` | Administración gráfica del grid | Escritorio Linux/Windows del administrador |
+| `tunasgrid-client` | Login y conversaciones con modelos cargados | Escritorio Linux/Windows de cada usuario |
 
 ```mermaid
 flowchart LR
@@ -305,37 +305,37 @@ Mantén consola activa. Detén con **Ctrl+C** y espera; reinicia con el mismo co
 
 ## 3. Server Manager
 
-Usa el paquete **Flutter** del escritorio. Verifica SHA-256 y conserva toda la carpeta en `apps/`.
+Usa el paquete de **Server Manager** para tu plataforma. Verifica SHA-256 y conserva toda la carpeta en `apps/`.
 
 ### 3.1 Linux
 
-Descarga `tunasgrid-server-manager-flutter-VERSION-linux-x64.tar.gz` y `.sha256` a `~/TunasGrid/downloads`. Desde la raíz, con tu versión:
+Descarga `tunasgrid-server-manager-VERSION-linux-x64.tar.gz` y `.sha256` a `~/TunasGrid/downloads`. Desde la raíz, con tu versión:
 
 ```bash
 cd "$HOME/TunasGrid"
 TNG_VERSION=0.1.5
-TNG_ARCHIVE="tunasgrid-server-manager-flutter-${TNG_VERSION}-linux-x64.tar.gz"
+TNG_ARCHIVE="tunasgrid-server-manager-${TNG_VERSION}-linux-x64.tar.gz"
 mkdir -p apps
 (cd downloads && sha256sum -c "$TNG_ARCHIVE.sha256")
 tar -xzf "downloads/$TNG_ARCHIVE" -C apps
-./apps/tunasgrid-server-manager-flutter/tunasgrid-server-manager-flutter --server-url https://192.168.68.10:8080 --data-dir data/manager
+./apps/tunasgrid-server-manager/tunasgrid-server-manager --server-url https://192.168.68.10:8080 --data-dir data/manager
 ```
 
 ### 3.2 Windows
 
-Descarga `tunasgrid-server-manager-flutter-VERSION-windows-x64.zip` y `.sha256` a `$HOME/TunasGrid/downloads`. Desde la raíz, PowerShell y tu versión:
+Descarga `tunasgrid-server-manager-VERSION-windows-x64.zip` y `.sha256` a `$HOME/TunasGrid/downloads`. Desde la raíz, PowerShell y tu versión:
 
 ```powershell
 Set-Location "$HOME/TunasGrid"
 $Version = '0.1.5'
-$Archive = "downloads/tunasgrid-server-manager-flutter-$Version-windows-x64.zip"
+$Archive = "downloads/tunasgrid-server-manager-$Version-windows-x64.zip"
 $Expected = (Get-Content "$Archive.sha256" -Raw).Trim().Split()[0]
 if ((Get-FileHash -Algorithm SHA256 $Archive).Hash -ine $Expected) { throw 'SHA-256 mismatch' }
 Expand-Archive -Path $Archive -DestinationPath apps
-& ./apps/tunasgrid-server-manager-flutter/tunasgrid_server_manager.exe --server-url https://192.168.68.10:8080 --data-dir data/manager
+& ./apps/tunasgrid-server-manager/tunasgrid_server_manager.exe --server-url https://192.168.68.10:8080 --data-dir data/manager
 ```
 
-Sustituye URL por HTTPS central. Para CA privada/autofirmado abre **TLS certificates**, elige `certs/central.pem` y confirma huella del administrador antes de login. Primero usa `admin` y crea usuarios en **Users**. Cierra ventana para salir. [Guía Flutter Manager](manager/FLUTTER.es.md).
+Sustituye URL por HTTPS central. Para CA privada/autofirmado abre **TLS certificates**, elige `certs/central.pem` y confirma huella del administrador antes de login. Primero usa `admin` y crea usuarios en **Users**. Cierra ventana para salir. [Guía Manager](manager/README.es.md).
 
 <a id="4-worker-server"></a>
 
@@ -614,37 +614,37 @@ Manager/Client conservan URL central. Selecciona Worker 02 en Catalog para desca
 
 ## 5. Chat Client
 
-Usa **Flutter** para tu plataforma, verifica SHA-256 y conserva todo bajo `apps/`.
+Usa el paquete de **Client** para tu plataforma, verifica SHA-256 y conserva todo bajo `apps/`.
 
 ### 5.1 Linux
 
-Descarga `tunasgrid-client-flutter-VERSION-linux-x64.tar.gz` y `.sha256` a `~/TunasGrid/downloads`. Desde la raíz y tu versión:
+Descarga `tunasgrid-client-VERSION-linux-x64.tar.gz` y `.sha256` a `~/TunasGrid/downloads`. Desde la raíz y tu versión:
 
 ```bash
 cd "$HOME/TunasGrid"
 TNG_VERSION=0.1.5
-TNG_ARCHIVE="tunasgrid-client-flutter-${TNG_VERSION}-linux-x64.tar.gz"
+TNG_ARCHIVE="tunasgrid-client-${TNG_VERSION}-linux-x64.tar.gz"
 mkdir -p apps
 (cd downloads && sha256sum -c "$TNG_ARCHIVE.sha256")
 tar -xzf "downloads/$TNG_ARCHIVE" -C apps
-./apps/tunasgrid-client-flutter/tunasgrid_client --server-url https://192.168.68.10:8080 --data-dir data/client
+./apps/tunasgrid-client/tunasgrid_client --server-url https://192.168.68.10:8080 --data-dir data/client
 ```
 
 ### 5.2 Windows
 
-Descarga `tunasgrid-client-flutter-VERSION-windows-x64.zip` y `.sha256` a `$HOME/TunasGrid/downloads`. Desde la raíz con PowerShell y tu versión:
+Descarga `tunasgrid-client-VERSION-windows-x64.zip` y `.sha256` a `$HOME/TunasGrid/downloads`. Desde la raíz con PowerShell y tu versión:
 
 ```powershell
 Set-Location "$HOME/TunasGrid"
 $Version = '0.1.5'
-$Archive = "downloads/tunasgrid-client-flutter-$Version-windows-x64.zip"
+$Archive = "downloads/tunasgrid-client-$Version-windows-x64.zip"
 $Expected = (Get-Content "$Archive.sha256" -Raw).Trim().Split()[0]
 if ((Get-FileHash -Algorithm SHA256 $Archive).Hash -ine $Expected) { throw 'SHA-256 mismatch' }
 Expand-Archive -Path $Archive -DestinationPath apps
-& ./apps/tunasgrid-client-flutter/tunasgrid_client.exe --server-url https://192.168.68.10:8080 --data-dir data/client
+& ./apps/tunasgrid-client/tunasgrid_client.exe --server-url https://192.168.68.10:8080 --data-dir data/client
 ```
 
-Sustituye URL central. Con CA privada/autofirmado usa **Import TLS certificate** y confirma huella de `certs/central.pem`. **Connect** inicia sesión con usuario o API key. En **Chat** elige modelo cargado; **Refresh models** actualiza. Cierra ventana para salir. [Guía Flutter Client](client/FLUTTER.es.md).
+Sustituye URL central. Con CA privada/autofirmado usa **Import TLS certificate** y confirma huella de `certs/central.pem`. **Connect** inicia sesión con usuario o API key. En **Chat** elige modelo cargado; **Refresh models** actualiza. Cierra ventana para salir. [Guía Client](client/README.es.md).
 
 <a id="6-model-management"></a>
 

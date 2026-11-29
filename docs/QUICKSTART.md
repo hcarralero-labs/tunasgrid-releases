@@ -6,9 +6,9 @@ For a complete installation with copyable commands, TLS setup and acceptance che
 
 ## Choose packages
 
-Download the central server, Flutter Server Manager, Flutter Chat Client, and a model worker for each inference machine. Select the correct operating system and worker backend: CPU, legacy CPU for older processors on Linux or Windows, CUDA for a compatible NVIDIA GPU/driver, Intel SYCL or Vulkan for supported hardware. Server and worker archives include Java; model weights download separately from Hugging Face and have their own access and license requirements.
+Download the central server, Server Manager, Chat Client, and a model worker for each inference machine. Select the correct operating system and worker backend: CPU, legacy CPU for older processors on Linux or Windows, CUDA for a compatible NVIDIA GPU/driver, Intel SYCL or Vulkan for supported hardware. Server and worker archives include Java; model weights download separately from Hugging Face and have their own access and license requirements.
 
-Verify the accompanying SHA-256 checksum and extract each complete archive. Keep its runtime and supporting libraries together. Follow the deployment guide for the desktop executable names. Pass `--config /absolute/path/app.properties` to configure the central server and workers. The Flutter desktop apps accept `--server-url` or let you enter the central HTTPS address in the window.
+Verify the accompanying SHA-256 checksum and extract each complete archive. Keep its runtime and supporting libraries together. Follow the deployment guide for the desktop executable names. Pass `--config /absolute/path/app.properties` to configure the central server and workers. The desktop apps accept `--server-url` or let you enter the central HTTPS address in the window.
 
 ## Configure TLS before starting the grid
 

@@ -22,8 +22,8 @@ Use the [Install Assistant](DOWNLOADS.md) to detect your hardware and select/dow
 | --- | --- | --- |
 | Central server | [Settings](server/CONFIGURATION.md) | [Logging](server/LOGGING.md) |
 | Model worker | [Settings](worker/CONFIGURATION.md) | [Logging](worker/LOGGING.md) |
-| Server Manager | [Flutter Manager guide](manager/FLUTTER.md) | [Logging](server/LOGGING.md) |
-| Chat Client | [Flutter Client guide](client/FLUTTER.md) | — |
+| Server Manager | [Manager guide](manager/README.md) | [Logging](server/LOGGING.md) |
+| Chat Client | [Client guide](client/README.md) | — |
 | Install Assistant | [Installation guide](assistant/README.md) | [Download/install steps](DOWNLOADS.md) |
 
 [Download releases](https://github.com/hcarralero-labs/tunasgrid-releases/releases). No access to the private source repository is required.
