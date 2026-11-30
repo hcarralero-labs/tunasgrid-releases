@@ -101,6 +101,10 @@ Confirm complete SHA-256 fingerprints through a trusted administrator channel. E
 
 Choose the subsection matching the **central host**. This component needs no GPU.
 
+The active file is the one selected by `--config` (or `TUNASGRID_CONFIG`); no other properties file is merged automatically. In an assistant installation, `start-central.sh`, `start-central.cmd` and `start-central.ps1` select `<installation-root>/config/server.properties`. Edit that file and restart central. Command-line options and environment variables still override its values.
+
+Central packages keep a template in `examples/server.properties`. Its loopback address and default data directory are examples, so they can differ from the values chosen during installation. The live catalog defaults to `<dataDir>/models-catalog.json` (normally `<installation-root>/data/server/models-catalog.json` with the assistant). On first normal startup, central seeds a missing catalog from its JAR; subsequent starts retain the existing catalog. Manage it through Server Manager. The package does not need a separate catalog next to the template. A custom `catalog` setting changes the live path. Older packages may still contain `apps/tunasgrid-server/config/server.properties` and `apps/tunasgrid-server/config/models-catalog.json`; the generated launcher does not select them.
+
 ### 2.1 Linux
 
 #### Download and install
@@ -115,7 +119,7 @@ TNG_VERSION=0.1.5 # Replace with the release you downloaded
 TNG_ARCHIVE="tunasgrid-server-${TNG_VERSION}-linux-x64.tar.gz"
 ```
 
-Save both downloads in `assistant`, then verify and extract:
+Save both downloads in `downloads`, then verify and extract:
 
 ```bash
 (

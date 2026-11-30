@@ -17,6 +17,10 @@ Cada aplicación acepta `--config FILE`, `--config=FILE` o la alternativa `TUNAS
 
 Cada proyecto incluye su ejemplo. Cópialo y edítalo por instancia. Prioridad: **línea de comandos → entorno → archivo → valor predeterminado**. Las preferencias de conexión de escritorio aportan URL/usuario si no se configuran explícitamente. Las rutas en archivos y opciones se resuelven desde el directorio de trabajo de arranque; usa rutas absolutas en despliegues. No se expanden `~` ni variables de entorno en valores `.properties`. Entrecomilla rutas con espacios en la terminal, no en el archivo.
 
+El archivo activo es el seleccionado mediante `--config` (o `TUNASGRID_CONFIG`); no se combina automáticamente con otro archivo de propiedades. En una instalación del asistente, `start-central.sh`, `start-central.cmd` y `start-central.ps1` seleccionan `<installation-root>/config/server.properties`. Edita ese archivo y reinicia el central. Las opciones de línea de comandos y las variables de entorno siguen teniendo prioridad sobre sus valores.
+
+Los paquetes del central guardan una plantilla en `examples/server.properties`. Su dirección de bucle local y directorio de datos predeterminado son ejemplos y pueden diferir de los valores elegidos durante la instalación. El catálogo activo usa por defecto `<dataDir>/models-catalog.json` (normalmente `<installation-root>/data/server/models-catalog.json` con el asistente). En el primer arranque normal, el central crea el catálogo que falte desde su JAR; los arranques posteriores conservan el existente. Adminístralo mediante Server Manager. El paquete no necesita otro catálogo junto a la plantilla. Una propiedad `catalog` personalizada cambia la ruta activa. Los paquetes anteriores pueden conservar `apps/tunasgrid-server/config/server.properties` y `apps/tunasgrid-server/config/models-catalog.json`; el archivo de arranque generado no los selecciona.
+
 <a id="settings"></a>
 
 ## Opciones

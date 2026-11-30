@@ -113,6 +113,10 @@ Confirma SHA-256 completo por canal administrativo confiable. Intercambia **solo
 
 Elige sistema del **equipo central**. No requiere GPU.
 
+El archivo activo es el seleccionado mediante `--config` (o `TUNASGRID_CONFIG`); no se combina automáticamente con otro archivo de propiedades. En una instalación del asistente, `start-central.sh`, `start-central.cmd` y `start-central.ps1` seleccionan `<installation-root>/config/server.properties`. Edita ese archivo y reinicia el central. Las opciones de línea de comandos y las variables de entorno siguen teniendo prioridad sobre sus valores.
+
+Los paquetes del central guardan una plantilla en `examples/server.properties`. Su dirección de bucle local y directorio de datos predeterminado son ejemplos y pueden diferir de los valores elegidos durante la instalación. El catálogo activo usa por defecto `<dataDir>/models-catalog.json` (normalmente `<installation-root>/data/server/models-catalog.json` con el asistente). En el primer arranque normal, el central crea el catálogo que falte desde su JAR; los arranques posteriores conservan el existente. Adminístralo mediante Server Manager. El paquete no necesita otro catálogo junto a la plantilla. Una propiedad `catalog` personalizada cambia la ruta activa. Los paquetes anteriores pueden conservar `apps/tunasgrid-server/config/server.properties` y `apps/tunasgrid-server/config/models-catalog.json`; el archivo de arranque generado no los selecciona.
+
 ### 2.1 Linux
 
 <a id="download-and-install"></a>
@@ -129,7 +133,7 @@ TNG_VERSION=0.1.5 # Replace with the release you downloaded
 TNG_ARCHIVE="tunasgrid-server-${TNG_VERSION}-linux-x64.tar.gz"
 ```
 
-Guarda ambos en `assistant`, verifica y extrae:
+Guarda ambos en `downloads`, verifica y extrae:
 
 ```bash
 (

@@ -23,6 +23,10 @@ use absolute paths for deployments. `~` and environment variables inside propert
 values are not expanded. Quote paths with spaces on the command line, not inside
 the properties file.
 
+The active file is the one selected by `--config` (or `TUNASGRID_CONFIG`); no other properties file is merged automatically. In an assistant installation, `start-central.sh`, `start-central.cmd` and `start-central.ps1` select `<installation-root>/config/server.properties`. Edit that file and restart central. Command-line options and environment variables still override its values.
+
+Central packages keep a template in `examples/server.properties`. Its loopback address and default data directory are examples, so they can differ from the values chosen during installation. The live catalog defaults to `<dataDir>/models-catalog.json` (normally `<installation-root>/data/server/models-catalog.json` with the assistant). On first normal startup, central seeds a missing catalog from its JAR; subsequent starts retain the existing catalog. Manage it through Server Manager. The package does not need a separate catalog next to the template. A custom `catalog` setting changes the live path. Older packages may still contain `apps/tunasgrid-server/config/server.properties` and `apps/tunasgrid-server/config/models-catalog.json`; the generated launcher does not select them.
+
 ## Settings
 
 Config uses camelCase; flags use kebab-case. Examples: `dataDir` → `--data-dir`,
