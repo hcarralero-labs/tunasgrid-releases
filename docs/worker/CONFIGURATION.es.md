@@ -17,6 +17,10 @@ Cada aplicación acepta `--config FILE`, `--config=FILE` o la alternativa `TUNAS
 
 Cada proyecto incluye su ejemplo. Cópialo y edítalo por instancia. Prioridad: **línea de comandos → entorno → archivo → valor predeterminado**. Las preferencias de conexión de escritorio aportan URL/usuario si no se configuran explícitamente. Las rutas en archivos y opciones se resuelven desde el directorio de trabajo de arranque; usa rutas absolutas en despliegues. No se expanden `~` ni variables de entorno en valores `.properties`. Entrecomilla rutas con espacios en la terminal, no en el archivo.
 
+Los paquetes del worker guardan su plantilla en `examples/worker.properties`. No se carga automáticamente. En una instalación del asistente, `start-worker-01.sh`, `start-worker-01.cmd` y `start-worker-01.ps1` seleccionan `<installation-root>/config/workers/worker-01.properties`. Edita ese archivo de instancia y reinicia el worker. Los despliegues manuales pueden elegir otra ruta con `--config`; las opciones de línea de comandos tienen prioridad sobre el entorno, y este sobre el archivo. El ID, puerto y direcciones del ejemplo pueden diferir de los valores de tu instancia.
+
+Sin una ruta de datos personalizada, el worker utiliza `~/.tunasgrid/model-server`. El asistente define explícitamente `<installation-root>/data/workers/<workerId>`; los modelos descargados usan por defecto `<dataDir>/models` y la caché local del catálogo usa `<dataDir>/models-catalog.json`. El central administra el catálogo y sincroniza la caché del worker. Cada instancia necesita directorios de datos/modelos, configuración, ID y dos tokens propios. Los workers que comparten equipo también necesitan puertos de escucha distintos. Las instalaciones anteriores pueden conservar `apps/workers/<workerId>/config/worker.properties`; el archivo de arranque generado no selecciona ese ejemplo.
+
 <a id="settings"></a>
 
 ## Opciones

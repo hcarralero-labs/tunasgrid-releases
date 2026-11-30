@@ -23,6 +23,10 @@ use absolute paths for deployments. `~` and environment variables inside propert
 values are not expanded. Quote paths with spaces on the command line, not inside
 the properties file.
 
+Worker packages keep their template in `examples/worker.properties`. It is not loaded automatically. In an assistant installation, `start-worker-01.sh`, `start-worker-01.cmd` and `start-worker-01.ps1` select `<installation-root>/config/workers/worker-01.properties`. Edit that instance file and restart the worker. Manual deployments can use another path selected with `--config`; command-line options override environment variables, which override that file. The example's ID, port and addresses can differ from your instance settings.
+
+Without a data directory override, a worker uses `~/.tunasgrid/model-server`. The assistant explicitly uses `<installation-root>/data/workers/<workerId>`; downloaded models default to `<dataDir>/models`, and the local catalog cache defaults to `<dataDir>/models-catalog.json`. The central server administers the catalog and synchronizes the worker's cache. Each worker instance needs its own data/model directories, configuration, ID and two tokens. Workers sharing a machine also need separate listening ports. Older installations may retain `apps/workers/<workerId>/config/worker.properties`; the generated launcher does not select that example.
+
 ## Settings
 
 Config uses camelCase; flags use kebab-case. Examples: `dataDir` → `--data-dir`,
