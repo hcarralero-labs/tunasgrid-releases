@@ -147,17 +147,9 @@ Sin una ruta de datos personalizada, el worker utiliza `~/.tunasgrid/model-serve
 1. Selecciona CPU, CPU legacy (Linux o Windows), CUDA, SYCL o Vulkan según el paquete descargado. Define un ID único, URL HTTPS del central, dirección de escucha, puerto, nombres/IP del certificado, capas GPU, contexto y máximo de modelos. Las capas GPU parten de 0; la carga de modelos sigue controlada desde Manager.
 2. Para un central autofirmado o con CA privada, elige su certificado público PEM y escribe la huella SHA-256 recibida del administrador. La huella se comprueba antes de aprobar el certificado. Si instalaste el central en esta sesión, esos campos se completan con el certificado que acabas de generar. Con ambos campos vacíos se conserva la confianza en CA públicas; los certificados privados se deben aprobar antes de conectar.
 3. Instala el worker. Cada ID tiene su aplicación en `apps/workers/ID`, datos y repositorio en `data/workers/ID`, y dos tokens de 256 bits en `secrets/ID/central.token` y `secrets/ID/worker.token`. La carpeta es privada y los archivos tienen permisos de propietario (ACL de Windows o modos 700/600 en Linux). No se guardan tokens en las propiedades ni en los scripts.
-4. Entrega al administrador del central **solo** el certificado público `certs/workers/ID.pem` y su huella por un canal de confianza. No transfieras la identidad privada ni su contraseña. Si el central está activo, detenlo antes de aprobar el worker y reinícialo después. Con los scripts generados se puede ejecutar, por ejemplo:
+4. Entrega `secrets/ID/worker-registration.json` al administrador del central por un canal protegido. Incluye ambos tokens privados y el certificado público del worker; no lo publiques. Confirma la huella por separado. No transfieras la identidad TLS privada ni su contraseña.
+5. Inicia central y worker normalmente. En Server Manager abre **Model servers → Register worker → Import registration JSON**, revisa los campos, verifica la huella, confirma su aprobación y guarda. El central aplica el certificado sin reiniciar. El asistente no almacena contraseñas del central ni registra workers automáticamente.
 
-```bash
-bash start-central.sh --tls-setup true --tls-trust-file /ruta/worker-01.pem --tls-trust-sha256 HUELLA_ESPERADA
-```
-
-```powershell
-& ./start-central.ps1 --tls-setup true --tls-trust-file C:/ruta/worker-01.pem --tls-trust-sha256 HUELLA_ESPERADA
-```
-
-5. Inicia central y worker con sus comandos normales. Desde Server Manager, registra el ID y la URL HTTPS del worker junto con los valores de sus dos archivos privados de tokens. Usa un canal protegido para llevar esos secretos al administrador si está en otra máquina. El asistente no almacena contraseñas del central ni registra workers automáticamente.
 6. Para otro worker en el mismo equipo, usa otro ID y otro puerto. Se crean aplicaciones, tokens y repositorios separados. Para modelos, utiliza Catalog y selecciona el worker correspondiente en Server Manager.
 
 <a id="server-manager-and-client"></a>
@@ -170,3 +162,19 @@ bash start-central.sh --tls-setup true --tls-trust-file /ruta/worker-01.pem --tl
 4. Para cambiar después la conexión, edita `config/manager.properties` o las opciones `--server-url` / `--data-dir` del archivo de arranque de Client.
 
 La prueba opcional de instalación real también acepta `TUNASGRID_INSTALL_SMOKE_WORKER`, `TUNASGRID_INSTALL_SMOKE_MANAGER` y `TUNASGRID_INSTALL_SMOKE_CLIENT`, apuntando a sus paquetes Linux. Instala todos bajo una raíz temporal, aprueba el certificado central y verifica sus archivos sin abrir las aplicaciones de escritorio.
+
+<a id="worker-registration-json"></a>
+
+## JSON de registro del worker
+
+Al instalar un worker, Install Assistant genera `secrets/<workerId>/worker-registration.json`. El resultado muestra su ruta. Este archivo privado contiene `schemaVersion=1`, `kind=tunasgrid.worker-registration`, el `id` del worker, `url` HTTPS, `centralUrl`, `centralToken`, `workerToken`, `certificatePem` y `certificateSha256`. Incluye ambos tokens, pero ninguna clave privada TLS ni contraseña de keystore. En Linux usa permisos 600 dentro de una carpeta 700; en Windows hereda la ACL del directorio privado de tokens. Entrégalo al administrador del central por un canal protegido; no lo publiques ni lo incluyas en Git. Los resúmenes de instalación copian únicamente su ruta, nunca su contenido.
+
+1. Inicia central y worker. El worker debe confiar previamente en el certificado del central, según lo configurado durante su instalación.
+2. En Server Manager inicia sesión como administrador y abre **Model servers → Register worker → Import registration JSON**.
+3. Selecciona el JSON. Se conservan visibles y editables todos los campos: ID, origen HTTPS, ambos tokens, certificado público PEM y huella SHA-256 esperada. Los tokens se ocultan por defecto. Se muestra la URL del central incluida en el archivo para revisarla. Los archivos inválidos no reemplazan parcialmente los valores del formulario.
+4. Verifica la huella con el administrador del worker por un canal de confianza. Marca **I verified the certificate fingerprint through a trusted channel** y pulsa **Save**. Importar el archivo por sí solo no registra ni aprueba nada.
+5. El central valida certificado, huella y registro, guarda el certificado aprobado junto al worker y lo utiliza inmediatamente para su conexión HTTPS. Este registro no necesita reiniciar el central ni ejecutar TLS setup por separado. Se mantienen las comprobaciones de nombre y validez del certificado. El registro se conserva tras reiniciar.
+
+El diálogo también permite introducir datos manualmente y seleccionar un PEM. Los campos de certificado vacíos utilizan la confianza existente del central en CA públicas o importaciones manuales. Al editar, los tokens y campos de certificado vacíos conservan sus valores; se rechaza importar un archivo con otro ID. Para renovar un certificado, edita el worker, proporciona el nuevo certificado y huella y vuelve a confirmarlos. Eliminar el registro elimina su aprobación asociada; no afecta a otros workers. Las importaciones globales anteriores siguen bajo administración TLS manual.
+
+Los despliegues manuales pueden seguir utilizando los comandos TLS setup existentes. Cambiar ese almacén global sigue requiriendo reiniciar el componente que conecta. La confianza worker → central continúa siendo un paso independiente; importar este JSON solo cambia central → ese worker.

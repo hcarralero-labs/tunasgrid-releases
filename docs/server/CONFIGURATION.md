@@ -62,3 +62,17 @@ See [two-token worker setup](WORKER-SECURITY.md). Registration is administrator-
 ## Log management
 
 Rotating logs are stored in `<data-dir>/logs/`. See [log management](LOGGING.md) for retention settings, request correlation, and the administrator Logs tab.
+
+## Worker registration JSON
+
+When installing a worker, Install Assistant generates `secrets/<workerId>/worker-registration.json`. The installation result includes its path. This private file contains `schemaVersion=1`, `kind=tunasgrid.worker-registration`, worker `id`, HTTPS `url`, `centralUrl`, `centralToken`, `workerToken`, `certificatePem` and `certificateSha256`. It contains both authentication tokens, but no TLS private key or keystore password. Linux permissions are 600 inside a 700 directory; Windows inherits the private token directory's ACL. Transfer it to the central administrator through a protected channel; do not commit it or share it publicly. Installation summaries copy only its path, never its contents.
+
+1. Start central and the worker. The worker must already trust central's certificate, as configured during installation.
+2. In Server Manager, sign in as administrator and open **Model servers → Register worker → Import registration JSON**.
+3. Select the JSON. All registration fields remain visible and editable: worker ID, HTTPS origin, both tokens, PEM public certificate and expected SHA-256 fingerprint. Tokens remain hidden by default. The central URL recorded in the file is shown for review. Invalid files do not partially replace existing form values.
+4. Verify the fingerprint with the worker administrator through a trusted channel. Check **I verified the certificate fingerprint through a trusted channel**, then **Save**. Importing a file alone does not register or trust anything.
+5. Central validates the certificate, fingerprint and registration, stores the approved certificate with that worker, and uses it immediately for that worker's HTTPS connection. No central restart or separate TLS setup is needed for this registration. Hostname and certificate validity checks remain enabled. Saved registration survives central restarts.
+
+The dialog also supports manual entry and selecting a PEM certificate. Blank certificate fields use central's existing public-CA/manual trust. When editing, blank tokens and certificate fields preserve their stored values; importing a file for another worker ID is rejected. To rotate a certificate, edit the worker, supply the new certificate/fingerprint and confirm it again. Removing a registration removes its associated certificate approval; other workers are unaffected. Previously imported global trust entries remain under manual TLS management.
+
+Manual deployments can continue using the existing TLS setup commands. Changes to that global trust store still require restarting the connecting component. Worker → central trust remains a separate setup step; importing this JSON changes only central → this worker trust.

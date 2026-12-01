@@ -345,6 +345,8 @@ Sustituye URL por HTTPS central. Para CA privada/autofirmado abre **TLS certific
 
 ## 4. Worker de modelos
 
+Si instalaste el worker con Install Assistant, utiliza el [JSON de registro del worker](#worker-registration-json) para registrar juntos su certificado y tokens sin reiniciar el central. Las instrucciones por sistema de esta sección también cubren instalaciones manuales.
+
 Los paquetes del worker guardan su plantilla en `examples/worker.properties`. No se carga automáticamente. En una instalación del asistente, `start-worker-01.sh`, `start-worker-01.cmd` y `start-worker-01.ps1` seleccionan `<installation-root>/config/workers/worker-01.properties`. Edita ese archivo de instancia y reinicia el worker. Los despliegues manuales pueden elegir otra ruta con `--config`; las opciones de línea de comandos tienen prioridad sobre el entorno, y este sobre el archivo. El ID, puerto y direcciones del ejemplo pueden diferir de los valores de tu instancia.
 
 Sin una ruta de datos personalizada, el worker utiliza `~/.tunasgrid/model-server`. El asistente define explícitamente `<installation-root>/data/workers/<workerId>`; los modelos descargados usan por defecto `<dataDir>/models` y la caché local del catálogo usa `<dataDir>/models-catalog.json`. El central administra el catálogo y sincroniza la caché del worker. Cada instancia necesita directorios de datos/modelos, configuración, ID y dos tokens propios. Los workers que comparten equipo también necesitan puertos de escucha distintos. Las instalaciones anteriores pueden conservar `apps/workers/<workerId>/config/worker.properties`; el archivo de arranque generado no selecciona ese ejemplo.
@@ -861,3 +863,19 @@ Copy-Item data/worker-01/tls/identity/certificate.pem certs/worker-01.pem
 ```
 
 Verifica nombres/huella y aprueba en setup central. En equipos distintos transfiere solo el público y ejecuta setup en central desde su raíz. Inicia servicios y login Manager. Se aplican las mismas comprobaciones Online/descarga.
+
+<a id="worker-registration-json"></a>
+
+## JSON de registro del worker
+
+Al instalar un worker, Install Assistant genera `secrets/<workerId>/worker-registration.json`. El resultado muestra su ruta. Este archivo privado contiene `schemaVersion=1`, `kind=tunasgrid.worker-registration`, el `id` del worker, `url` HTTPS, `centralUrl`, `centralToken`, `workerToken`, `certificatePem` y `certificateSha256`. Incluye ambos tokens, pero ninguna clave privada TLS ni contraseña de keystore. En Linux usa permisos 600 dentro de una carpeta 700; en Windows hereda la ACL del directorio privado de tokens. Entrégalo al administrador del central por un canal protegido; no lo publiques ni lo incluyas en Git. Los resúmenes de instalación copian únicamente su ruta, nunca su contenido.
+
+1. Inicia central y worker. El worker debe confiar previamente en el certificado del central, según lo configurado durante su instalación.
+2. En Server Manager inicia sesión como administrador y abre **Model servers → Register worker → Import registration JSON**.
+3. Selecciona el JSON. Se conservan visibles y editables todos los campos: ID, origen HTTPS, ambos tokens, certificado público PEM y huella SHA-256 esperada. Los tokens se ocultan por defecto. Se muestra la URL del central incluida en el archivo para revisarla. Los archivos inválidos no reemplazan parcialmente los valores del formulario.
+4. Verifica la huella con el administrador del worker por un canal de confianza. Marca **I verified the certificate fingerprint through a trusted channel** y pulsa **Save**. Importar el archivo por sí solo no registra ni aprueba nada.
+5. El central valida certificado, huella y registro, guarda el certificado aprobado junto al worker y lo utiliza inmediatamente para su conexión HTTPS. Este registro no necesita reiniciar el central ni ejecutar TLS setup por separado. Se mantienen las comprobaciones de nombre y validez del certificado. El registro se conserva tras reiniciar.
+
+El diálogo también permite introducir datos manualmente y seleccionar un PEM. Los campos de certificado vacíos utilizan la confianza existente del central en CA públicas o importaciones manuales. Al editar, los tokens y campos de certificado vacíos conservan sus valores; se rechaza importar un archivo con otro ID. Para renovar un certificado, edita el worker, proporciona el nuevo certificado y huella y vuelve a confirmarlos. Eliminar el registro elimina su aprobación asociada; no afecta a otros workers. Las importaciones globales anteriores siguen bajo administración TLS manual.
+
+Los despliegues manuales pueden seguir utilizando los comandos TLS setup existentes. Cambiar ese almacén global sigue requiriendo reiniciar el componente que conecta. La confianza worker → central continúa siendo un paso independiente; importar este JSON solo cambia central → ese worker.

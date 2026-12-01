@@ -134,17 +134,9 @@ Without a data directory override, a worker uses `~/.tunasgrid/model-server`. Th
 1. Select CPU, legacy CPU (Linux or Windows), CUDA, SYCL or Vulkan to match the downloaded package. Set a unique ID, central HTTPS URL, bind address, port, certificate DNS/IPs, GPU layers, context and model limit. GPU layers default to 0; Manager controls model loading.
 2. For a self-signed/private-CA central, choose its public PEM and enter the administrator-provided SHA-256 fingerprint. The fingerprint is checked before trust is approved. Installing central earlier in this session pre-fills these fields with its generated certificate. Leaving both blank preserves public-CA trust; private certificates must be approved before connecting.
 3. Install the worker. Each ID gets `apps/workers/ID`, data/repository in `data/workers/ID`, and two 256-bit tokens in `secrets/ID/central.token` and `secrets/ID/worker.token`. The directory is private and files have owner permissions (Windows ACLs or Linux 700/600 modes). Tokens are not written to properties or launchers.
-4. Give the central administrator **only** `certs/workers/ID.pem` and its fingerprint through a trusted channel. Never transfer the private identity or its password. Stop a running central before approving a worker and restart afterward. For example, with generated launchers:
+4. Deliver `secrets/ID/worker-registration.json` to the central administrator through a protected channel. This file includes both private tokens and the worker's public certificate; never publish it. Confirm its certificate fingerprint separately. Do not transfer the TLS private identity or password.
+5. Start central and worker normally. In Server Manager, choose **Model servers → Register worker → Import registration JSON**, review the fields, verify the fingerprint, confirm approval and save. Central applies the worker certificate without restarting. The assistant does not store central passwords or register workers automatically.
 
-```bash
-bash start-central.sh --tls-setup true --tls-trust-file /ruta/worker-01.pem --tls-trust-sha256 HUELLA_ESPERADA
-```
-
-```powershell
-& ./start-central.ps1 --tls-setup true --tls-trust-file C:/ruta/worker-01.pem --tls-trust-sha256 HUELLA_ESPERADA
-```
-
-5. Start central and worker normally. Register the worker ID, HTTPS URL and the values from its two private token files through Server Manager. Use a protected channel to transfer secrets to a remote administrator. The assistant does not store central passwords or register workers automatically.
 6. For another worker on the same host, use a different ID and port. Applications, tokens and repositories stay separate. Select the corresponding worker in Server Manager's Catalog for model operations.
 
 ### Server Manager and Client
@@ -155,3 +147,17 @@ bash start-central.sh --tls-setup true --tls-trust-file /ruta/worker-01.pem --tl
 4. To change the connection later, edit `config/manager.properties` or Client's launcher `--server-url` / `--data-dir` options.
 
 The optional real-install test also accepts `TUNASGRID_INSTALL_SMOKE_WORKER`, `TUNASGRID_INSTALL_SMOKE_MANAGER` and `TUNASGRID_INSTALL_SMOKE_CLIENT` pointing to Linux packages. It installs everything in a temporary root, approves central's certificate and checks files without opening desktop apps.
+
+## Worker registration JSON
+
+When installing a worker, Install Assistant generates `secrets/<workerId>/worker-registration.json`. The installation result includes its path. This private file contains `schemaVersion=1`, `kind=tunasgrid.worker-registration`, worker `id`, HTTPS `url`, `centralUrl`, `centralToken`, `workerToken`, `certificatePem` and `certificateSha256`. It contains both authentication tokens, but no TLS private key or keystore password. Linux permissions are 600 inside a 700 directory; Windows inherits the private token directory's ACL. Transfer it to the central administrator through a protected channel; do not commit it or share it publicly. Installation summaries copy only its path, never its contents.
+
+1. Start central and the worker. The worker must already trust central's certificate, as configured during installation.
+2. In Server Manager, sign in as administrator and open **Model servers → Register worker → Import registration JSON**.
+3. Select the JSON. All registration fields remain visible and editable: worker ID, HTTPS origin, both tokens, PEM public certificate and expected SHA-256 fingerprint. Tokens remain hidden by default. The central URL recorded in the file is shown for review. Invalid files do not partially replace existing form values.
+4. Verify the fingerprint with the worker administrator through a trusted channel. Check **I verified the certificate fingerprint through a trusted channel**, then **Save**. Importing a file alone does not register or trust anything.
+5. Central validates the certificate, fingerprint and registration, stores the approved certificate with that worker, and uses it immediately for that worker's HTTPS connection. No central restart or separate TLS setup is needed for this registration. Hostname and certificate validity checks remain enabled. Saved registration survives central restarts.
+
+The dialog also supports manual entry and selecting a PEM certificate. Blank certificate fields use central's existing public-CA/manual trust. When editing, blank tokens and certificate fields preserve their stored values; importing a file for another worker ID is rejected. To rotate a certificate, edit the worker, supply the new certificate/fingerprint and confirm it again. Removing a registration removes its associated certificate approval; other workers are unaffected. Previously imported global trust entries remain under manual TLS management.
+
+Manual deployments can continue using the existing TLS setup commands. Changes to that global trust store still require restarting the connecting component. Worker → central trust remains a separate setup step; importing this JSON changes only central → this worker trust.
